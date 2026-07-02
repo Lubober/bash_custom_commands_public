@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+
+CONF="/etc/keyd/default.conf"
+
+case "$1" in
+on)
+  sudo sed -i 's/^capslock =.*/capslock = overload(control,esc)/' "$CONF"
+  sudo systemctl restart keyd
+  echo "capsvim binding enabled, ready to use Vim"
+  ;;
+off)
+  sudo sed -i 's/^capslock =.*/capslock = noop/' "$CONF"
+  sudo systemctl restart keyd
+  echo "binding disabled, ready to play"
+  ;;
+
+*)
+  echo "Usage:capsvim on|off"
+  ;;
+esac
